@@ -16,7 +16,7 @@ final class TestHelperService extends AbstractService
      *
      * POST /api/v1/test_helpers/events
      *
-     * @param  array{type: 'payment.succeeded'|'payment.failed'|'payment.refunded'|'payment.disputed'|'payment.dispute_closed'|'refund.succeeded'|'refund.failed'|'refund.canceled'|'payout.paid'|'payout.failed'|'payout.canceled'|'subscription.created'|'subscription.updated'|'subscription.past_due'|'subscription.unpaid'|'subscription.paused'|'subscription.resumed'|'subscription.canceled'|'invoice.created'|'invoice.upcoming'|'invoice.paid'|'invoice.canceled'|'invoice.payment_failed'|'checkout_session.completed'|'provider_status.changed'|'account.updated'}  $params
+     * @param  array{type: 'payment.succeeded'|'payment.failed'|'payment.refunded'|'payment.disputed'|'payment.dispute_closed'|'refund.succeeded'|'refund.failed'|'refund.canceled'|'payout.created'|'payout.processing'|'payout.paid'|'payout.failed'|'payout.canceled'|'subscription.created'|'subscription.updated'|'subscription.past_due'|'subscription.unpaid'|'subscription.paused'|'subscription.resumed'|'subscription.canceled'|'invoice.created'|'invoice.upcoming'|'invoice.paid'|'invoice.canceled'|'invoice.payment_failed'|'checkout_session.completed'|'provider_status.changed'|'account.updated'}  $params
      * @param  array{idempotency_key?: string}  $options
      */
     public function triggerEvent(array $params, array $options = []): MercyPayObject

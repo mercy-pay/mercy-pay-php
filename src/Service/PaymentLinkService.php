@@ -16,7 +16,7 @@ final class PaymentLinkService extends AbstractService
      *
      * POST /api/v1/payment_links
      *
-     * @param  array{title: string, description?: string, pricing_mode?: 'fixed'|'flexible'|'options'|'cart', amount?: int, minimum_amount?: int, price_options?: list<array{id?: int, label: string, amount: int}>, items?: list<array{id?: int, name: string, description?: string, unit_amount: int, min_quantity?: int, max_quantity?: int, variants?: list<array{id?: int, label: string, unit_amount?: int}>}>, custom_fields_schema?: list<array<string, mixed>>, collect_phone?: bool, collect_address?: bool, after_payment_message?: string, max_uses?: int, expires_at?: string, success_url?: string, cancel_url?: string, active?: bool, metadata?: array<string, mixed>|null, type?: 'one_time'|'recurring', currency?: string, plan?: string}  $params
+     * @param  array{title: string, slug?: string, description?: string, pricing_mode?: 'fixed'|'flexible'|'options'|'cart', amount?: int, minimum_amount?: int, price_options?: list<array{id?: int, label: string, amount: int}>, items?: list<array{id?: int, name: string, description?: string, unit_amount: int, min_quantity?: int, max_quantity?: int, variants?: list<array{id?: int, label: string, unit_amount?: int}>}>, custom_fields_schema?: list<array<string, mixed>>, collect_phone?: bool, collect_address?: bool, after_payment_message?: string, max_uses?: int, expires_at?: string, success_url?: string, cancel_url?: string, active?: bool, metadata?: array<string, mixed>|null, type?: 'one_time'|'recurring', currency?: string, plan?: string}  $params
      * @param  array{idempotency_key?: string}  $options
      */
     public function create(array $params, array $options = []): MercyPayObject
@@ -53,7 +53,7 @@ final class PaymentLinkService extends AbstractService
      *
      * PATCH /api/v1/payment_links/{id}
      *
-     * @param  array{title?: string, description?: string, pricing_mode?: 'fixed'|'flexible'|'options'|'cart', amount?: int, minimum_amount?: int, price_options?: list<array{id?: int, label: string, amount: int}>, items?: list<array{id?: int, name: string, description?: string, unit_amount: int, min_quantity?: int, max_quantity?: int, variants?: list<array{id?: int, label: string, unit_amount?: int}>}>, custom_fields_schema?: list<array<string, mixed>>, collect_phone?: bool, collect_address?: bool, after_payment_message?: string, max_uses?: int, expires_at?: string, success_url?: string, cancel_url?: string, active?: bool, metadata?: array<string, mixed>|null}  $params
+     * @param  array{title?: string, slug?: string, description?: string, pricing_mode?: 'fixed'|'flexible'|'options'|'cart', amount?: int, minimum_amount?: int, price_options?: list<array{id?: int, label: string, amount: int}>, items?: list<array{id?: int, name: string, description?: string, unit_amount: int, min_quantity?: int, max_quantity?: int, variants?: list<array{id?: int, label: string, unit_amount?: int}>}>, custom_fields_schema?: list<array<string, mixed>>, collect_phone?: bool, collect_address?: bool, after_payment_message?: string, max_uses?: int, expires_at?: string, success_url?: string, cancel_url?: string, active?: bool, metadata?: array<string, mixed>|null}  $params
      */
     public function update(string $id, array $params = []): MercyPayObject
     {
@@ -95,5 +95,31 @@ final class PaymentLinkService extends AbstractService
     public function payments(string $id, array $params = []): Page
     {
         return $this->list('payment_links/'.self::id($id).'/payments', $params);
+    }
+
+    /**
+     * Désarchiver un lien.
+     *
+     * POST /api/v1/payment_links/{id}/unarchive
+     *
+     * @param  array<string, mixed>  $params
+     * @param  array{idempotency_key?: string}  $options
+     */
+    public function unarchive(string $id, array $params = [], array $options = []): MercyPayObject
+    {
+        return $this->object('POST', 'payment_links/'.self::id($id).'/unarchive', $params, $options);
+    }
+
+    /**
+     * Dupliquer un lien.
+     *
+     * POST /api/v1/payment_links/{id}/duplicate
+     *
+     * @param  array<string, mixed>  $params
+     * @param  array{idempotency_key?: string}  $options
+     */
+    public function duplicate(string $id, array $params = [], array $options = []): MercyPayObject
+    {
+        return $this->object('POST', 'payment_links/'.self::id($id).'/duplicate', $params, $options);
     }
 }

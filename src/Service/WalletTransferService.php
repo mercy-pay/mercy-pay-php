@@ -28,7 +28,7 @@ final class WalletTransferService extends AbstractService
      *
      * POST /api/v1/wallet_transfers
      *
-     * @param  array{from_wallet: string, to_wallet: string, amount: int}  $params
+     * @param  array{from_wallet: string, to_wallet?: string, to_provider?: string, amount: int}  $params
      * @param  array{idempotency_key?: string}  $options
      */
     public function create(array $params, array $options = []): MercyPayObject

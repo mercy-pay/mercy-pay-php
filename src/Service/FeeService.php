@@ -16,7 +16,7 @@ final class FeeService extends AbstractService
      *
      * POST /api/v1/fees/quote
      *
-     * @param  array{amount: int, currency: string, payment_method: 'mobile_money'|'card', country?: string}  $params
+     * @param  array{amount: int, currency: string, payment_method: 'mobile_money'|'card', country?: string, provider?: string}  $params
      * @param  array{idempotency_key?: string}  $options
      */
     public function quote(array $params, array $options = []): MercyPayObject

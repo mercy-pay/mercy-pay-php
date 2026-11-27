@@ -53,7 +53,7 @@ final class ContractTest extends TestCase
     {
         return match ($service) {
             'Account', 'ProviderStatus', 'BillingPortal' => $service,
-            default => $service.'s',
+            default => $service.(preg_match('/(ch|sh|s|x)$/', $service) === 1 ? 'es' : 's'),
         };
     }
 }

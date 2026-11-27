@@ -17,7 +17,7 @@ final class CheckoutSessionService extends AbstractService
      *
      * POST /api/v1/checkout_sessions
      *
-     * @param  array{amount: int, currency: string, description?: string, payer_name?: string, payer_email?: string, payer_phone?: string, success_url?: string, cancel_url?: string, payment_method_types?: list<'mobile_money'|'card'>, allowed_countries?: list<string>, ui_mode?: 'hosted'|'embedded', metadata?: array<string, mixed>}  $params
+     * @param  array{amount: int, currency: string, description?: string, payer_name?: string, payer_email?: string, payer_phone?: string, success_url?: string, cancel_url?: string, payment_method_types?: list<'mobile_money'|'card'>, preferred_payment_method?: 'mobile_money'|'card', allowed_countries?: list<string>, ui_mode?: 'hosted'|'embedded', metadata?: array<string, mixed>}  $params
      * @param  array{idempotency_key?: string}  $options
      */
     public function create(array $params, array $options = []): MercyPayObject
