@@ -22,6 +22,7 @@ use MercyPay\Service\FeeService;
 use MercyPay\Service\InvoiceService;
 use MercyPay\Service\PaymentLinkService;
 use MercyPay\Service\PaymentService;
+use MercyPay\Service\PayoutBatchService;
 use MercyPay\Service\PayoutService;
 use MercyPay\Service\PlanService;
 use MercyPay\Service\ProviderStatusService;
@@ -30,6 +31,7 @@ use MercyPay\Service\RequestLogService;
 use MercyPay\Service\SubscriptionService;
 use MercyPay\Service\TestHelperService;
 use MercyPay\Service\WalletService;
+use MercyPay\Service\TopUpService;
 use MercyPay\Service\WalletTransferService;
 use MercyPay\Service\WebhookEndpointService;
 
@@ -45,7 +47,7 @@ use MercyPay\Service\WebhookEndpointService;
  */
 final class MercyPayClient
 {
-    public const VERSION = '0.2.0';
+    public const VERSION = '0.3.0';
 
     public const DEFAULT_BASE_URL = 'https://mercy-pay.com';
 
@@ -70,6 +72,10 @@ final class MercyPayClient
     public readonly PaymentService $payments;
 
     public readonly PayoutService $payouts;
+
+    public readonly PayoutBatchService $payoutBatches;
+
+    public readonly TopUpService $topUps;
 
     public readonly PlanService $plans;
 
@@ -126,6 +132,8 @@ final class MercyPayClient
         $this->paymentLinks = new PaymentLinkService($this);
         $this->payments = new PaymentService($this);
         $this->payouts = new PayoutService($this);
+        $this->payoutBatches = new PayoutBatchService($this);
+        $this->topUps = new TopUpService($this);
         $this->plans = new PlanService($this);
         $this->providerStatus = new ProviderStatusService($this);
         $this->refunds = new RefundService($this);

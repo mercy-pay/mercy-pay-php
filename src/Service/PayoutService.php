@@ -16,7 +16,7 @@ final class PayoutService extends AbstractService
      *
      * POST /api/v1/payouts
      *
-     * @param  array{amount: int, currency: string, destination_id?: string, destination?: array{type: 'mobile_money', country: string, provider: string, phone: string}, metadata?: array<string, mixed>}  $params
+     * @param  array{amount: int, currency: string, destination_id?: string, destination?: array{type: 'mobile_money', country: string, provider: string, phone: string}, metadata?: array<string, mixed>, client_reference?: string, sender?: array{name?: string, country?: string}, recipient?: array{name?: string}, purpose?: string}  $params
      * @param  array{idempotency_key?: string}  $options
      */
     public function create(array $params, array $options = []): MercyPayObject
